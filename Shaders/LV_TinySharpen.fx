@@ -31,7 +31,7 @@ float4 lv_tinysharpen(float4 hpos : SV_Position, float2 texcoord : TEXCOORD) : S
 	float4 center = tex2Dlod(ReShade::BackBuffer, float4(texcoord, 0.0, 0.0));
 
 #if __RENDERER__ >= 0xb000 //DX11+
-	float2 gather_texcoord = texcoord + 0.5 * rcp(float2(BUFFER_WIDTH, BUFFER_HEIGHT));
+	float2 gather_texcoord = texcoord + 0.5 * BUFFER_PIXEL_SIZE;
 
 	float2 gather0 = tex2DgatherG(ReShade::BackBuffer, gather_texcoord).xz;
 	float2 gather1 = tex2DgatherG(ReShade::BackBuffer, gather_texcoord, int2(-1, -1)).xz;
